@@ -2,9 +2,9 @@ import type { NavLink } from "../types/hero";
 
 export const heroNavLinks: readonly NavLink[] = [
 	{ label: "ABOUT", href: "#nosotros" },
-	{ label: "PRODUCTOS", href: "#productos" },
+	{ label: "SISTEMAS", href: "#productos" },
+	{ label: "SERVICIOS", href: "#servicios" },
 	{ label: "PROCESO", href: "#proceso" },
-	{ label: "PREGUNTAS", href: "#preguntas" },
 	{ label: "CONTACTO", href: "#contacto" },
 ];
 

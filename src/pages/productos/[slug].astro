@@ -3,6 +3,7 @@ import HeroLayout from "../../layouts/HeroLayout.astro";
 import Wordmark from "../../components/Wordmark.astro";
 import Footer from "../../components/Footer.astro";
 import { products } from "../../data/products";
+import { contact, mailtoLink, whatsappLink } from "../../data/contact";
 
 export function getStaticPaths() {
 	return products.map((product, index) => ({
@@ -13,15 +14,16 @@ export function getStaticPaths() {
 
 const { product, index } = Astro.props;
 const next = products[(index + 1) % products.length];
-const mailto = `mailto:hola@vesla.tech?subject=${encodeURIComponent(`Consulta: ${product.name}`)}`;
+const mailto = mailtoLink(`Consulta: ${product.name}`);
+const whatsapp = whatsappLink(`Hola, quiero hablar sobre ${product.name}.`);
 const labelClass = "font-label-stratum font-bold uppercase no-underline";
 const focusClass =
 	"focus-visible:[outline:1px_solid_rgba(232,209,203,0.6)] focus-visible:[outline-offset:5px]";
 const navLinks = [
 	{ href: "/#nosotros", label: "ABOUT" },
-	{ href: "/#productos", label: "PRODUCTOS" },
+	{ href: "/#productos", label: "SISTEMAS" },
+	{ href: "/#servicios", label: "SERVICIOS" },
 	{ href: "/#proceso", label: "PROCESO" },
-	{ href: "/#preguntas", label: "PREGUNTAS" },
 	{ href: "#contacto", label: "CONTACTO" },
 ];
 ---
@@ -72,7 +74,7 @@ const navLinks = [
 				]}
 				href="/#productos"
 			>
-				VOLVER A PRODUCTOS ↗
+				VOLVER A SISTEMAS ↗
 			</a>
 		</header>
 
@@ -86,7 +88,7 @@ const navLinks = [
 						"eyebrow m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.18em] text-[rgba(232,209,203,0.56)]",
 					]}
 				>
-					PRODUCTO / {String(index + 1).padStart(2, "0")}
+					SISTEMA / {String(index + 1).padStart(2, "0")}
 				</p>
 				<p
 					class:list={[
@@ -119,7 +121,10 @@ const navLinks = [
 						focusClass,
 						"inline-flex flex-none items-center gap-3 border-b border-[rgba(232,209,203,0.4)] pb-[9px] text-[clamp(9px,0.72vw,11px)] tracking-[0.16em] text-cream transition-[color,border-color] duration-[250ms] ease-[ease] hover:border-white hover:text-white",
 					]}
-					href={mailto}
+					href={whatsapp}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Escribir por WhatsApp al ${contact.whatsapp.display}`}
 				>
 					<span>HABLEMOS</span>
 					<svg
@@ -179,7 +184,7 @@ const navLinks = [
 						"eyebrow m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.18em] text-[rgba(232,209,203,0.56)]",
 					]}
 				>
-					SIGUIENTE PRODUCTO
+					SIGUIENTE SISTEMA
 				</p>
 				<a
 					class:list={[
@@ -203,16 +208,30 @@ const navLinks = [
 				<p
 					class="aside-note mb-5 mt-0 text-[clamp(13px,0.95vw,15px)] leading-[1.6] text-[rgba(232,209,203,0.5)]"
 				>
-					¿No sabés por dónde empezar? Escribinos y te ayudamos a elegir.
+					¿No sabes qué sistema necesitas? Escríbenos y lo definimos juntos.
 				</p>
-				<a
-					class:list={[
-						labelClass,
-						focusClass,
-						"aside-mail border-b border-[rgba(232,209,203,0.34)] pb-1 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.14em] text-cream",
-					]}
-					href="mailto:hola@vesla.tech">hola@vesla.tech</a
-				>
+				<div class="flex flex-col items-start gap-3">
+					<a
+						class:list={[
+							labelClass,
+							focusClass,
+							"aside-mail border-b border-[rgba(232,209,203,0.34)] pb-1 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.14em] text-cream",
+						]}
+						href={whatsapp}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={`Escribir por WhatsApp al ${contact.whatsapp.display}`}
+						>WHATSAPP · {contact.whatsapp.display}</a
+					>
+					<a
+						class:list={[
+							labelClass,
+							focusClass,
+							"aside-mail border-b border-[rgba(232,209,203,0.34)] pb-1 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.14em] text-cream",
+						]}
+						href={mailto}>{contact.email}</a
+					>
+				</div>
 			</aside>
 		</section>
 	</main>

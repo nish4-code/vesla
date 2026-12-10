@@ -1,0 +1,211 @@
+---
+import { capabilities, industries, stack } from "../data/industries";
+import ConsolePanel from "./console/ConsolePanel.astro";
+
+const labelClass = "font-label-stratum font-bold uppercase no-underline";
+const focusClass =
+	"focus-visible:[outline:1px_solid_rgba(232,209,203,0.6)] focus-visible:[outline-offset:5px]";
+const containerClass =
+	"mx-auto w-[min(1240px,calc(100%-clamp(40px,8vw,128px)))] max-[680px]:w-[calc(100%-40px)]";
+const eyebrowClass =
+	"eyebrow m-0 text-[clamp(9px,0.72vw,11px)] tracking-[0.2em] text-[rgba(232,209,203,0.58)]";
+const arrowClass =
+	"h-[10px] w-[10px] flex-none stroke-current transition-[translate] duration-300 ease-[var(--e-soft)] group-hover:translate-x-[2px] group-hover:-translate-y-[2px]";
+const pad = (value: number) => String(value).padStart(2, "0");
+const marqueeItems = [...capabilities, ...capabilities];
+---
+
+<section
+	class="systems relative overflow-hidden scroll-mt-[clamp(88px,8vw,112px)] border-t border-[rgba(232,209,203,0.14)] bg-[#04070d] bg-[radial-gradient(circle_at_18%_12%,rgba(232,209,203,0.05),transparent_34%)] text-cream"
+	id="servicios"
+	aria-labelledby="servicios-title"
+	data-services
+>
+	<div
+		class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(232,209,203,0.026)_1px,transparent_1px),linear-gradient(90deg,rgba(232,209,203,0.026)_1px,transparent_1px)] bg-[length:88px_88px] [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)]"
+		aria-hidden="true"
+	></div>
+
+	<div class:list={[containerClass, "relative"]}>
+		<header
+			class="grid grid-cols-[minmax(160px,0.48fr)_minmax(0,1.25fr)_minmax(0,0.72fr)] items-end gap-[clamp(24px,4vw,64px)] border-b border-[rgba(232,209,203,0.14)] py-[clamp(62px,8vw,124px)] max-[1020px]:grid-cols-1 max-[1020px]:gap-[22px]"
+		>
+			<div class="flex flex-col justify-between gap-6 self-stretch">
+				<p class:list={[labelClass, eyebrowClass]}>SISTEMAS EN OPERACIÓN</p>
+				<p
+					class:list={[
+						labelClass,
+						"m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.16em] text-[rgba(232,209,203,0.34)]",
+					]}
+				>
+					6 RUBROS · 1 EQUIPO
+				</p>
+			</div>
+			<h2
+				class="m-0 max-w-[14ch] text-[clamp(34px,4.9vw,74px)] font-normal uppercase leading-[0.94] tracking-[-0.04em]"
+				id="servicios-title"
+				data-services-title
+			>
+				Elige tu rubro. <span class="text-white">Mira cómo queda.</span>
+			</h2>
+			<div>
+				<p
+					class="m-0 max-w-[40ch] text-[clamp(13px,0.96vw,15.5px)] leading-[1.65] text-[rgba(232,209,203,0.56)] max-[1020px]:max-w-[54ch]"
+				>
+					Cada sistema se arma sobre la operación real: quién atiende, qué se cobra,
+					qué se repite y dónde se pierde tiempo. Elige un rubro y mira el panel.
+				</p>
+				<p
+					class:list={[
+						labelClass,
+						"mt-6 flex items-center gap-3 text-[clamp(8px,0.62vw,9.5px)] tracking-[0.18em] text-[rgba(232,209,203,0.38)]",
+					]}
+				>
+					<span class="h-px w-7 bg-[rgba(232,209,203,0.3)]"></span>
+					CAMBIÁ DE RUBRO
+				</p>
+			</div>
+		</header>
+	</div>
+
+	<div
+		class="relative mt-[clamp(28px,3.4vw,46px)] overflow-hidden border-y border-[rgba(232,209,203,0.12)] bg-[rgba(232,209,203,0.018)] py-[clamp(12px,1.5vw,20px)]"
+		aria-hidden="true"
+		data-services-marquee
+	>
+		<div class="flex w-max items-center" data-services-track>
+			{
+				marqueeItems.map((item) => (
+					<span class="flex items-center gap-[clamp(18px,2.4vw,34px)] pr-[clamp(18px,2.4vw,34px)] whitespace-nowrap">
+						<span class="font-label-stratum text-[clamp(12px,1.35vw,20px)] font-bold uppercase tracking-[0.14em] text-[rgba(232,209,203,0.34)]">
+							{item}
+						</span>
+						<span class="h-1 w-1 rotate-45 bg-[rgba(232,209,203,0.24)]"></span>
+					</span>
+				))
+			}
+		</div>
+	</div>
+
+	<div class:list={[containerClass, "relative"]}>
+		<div
+			class="mt-[clamp(44px,6vw,84px)] grid grid-cols-[minmax(0,0.74fr)_minmax(0,1.26fr)] items-start gap-[clamp(36px,5vw,88px)] max-[1020px]:grid-cols-1 max-[1020px]:gap-10"
+		>
+			<div class="max-[1020px]:order-1">
+				<div
+					class="flex flex-col border-t border-[rgba(232,209,203,0.16)] max-[1020px]:flex-row max-[1020px]:overflow-x-auto max-[1020px]:[scrollbar-width:none]"
+					role="tablist"
+					aria-label="Sistemas por rubro"
+					aria-orientation="vertical"
+					data-system-tabs
+				>
+					{
+						industries.map(({ product }, index) => (
+							<button
+								type="button"
+								role="tab"
+								id={`system-tab-${product.slug}`}
+								aria-controls={`system-panel-${product.slug}`}
+								aria-selected={index === 0}
+								tabindex={index === 0 ? 0 : -1}
+								data-system-tab={index}
+								data-active={index === 0 ? "true" : "false"}
+								class:list={[
+									focusClass,
+									"group relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4 border-b border-[rgba(232,209,203,0.16)] py-[clamp(16px,2vw,24px)] text-left max-[1020px]:min-w-[190px] max-[1020px]:flex-none max-[1020px]:grid-cols-[auto_1fr] max-[1020px]:gap-3 max-[1020px]:px-3 max-[1020px]:py-3",
+								]}
+							>
+								<span
+									class="pt-[0.35em] font-label-stratum text-[clamp(10px,0.82vw,12px)] font-bold tracking-[0.1em] text-[rgba(232,209,203,0.3)] transition-colors duration-300 group-data-[active=true]:text-cream"
+								>
+									{pad(index + 1)}
+								</span>
+								<span class="min-w-0">
+									<span
+										class="block text-[clamp(20px,2.1vw,32px)] font-normal uppercase leading-none tracking-[-0.025em] text-[rgba(232,209,203,0.42)] transition-colors duration-300 group-hover:text-white group-data-[active=true]:text-cream"
+									>
+										{product.name}
+									</span>
+									<span
+										class="mt-2 block text-[clamp(10.5px,0.8vw,12.5px)] leading-[1.4] text-[rgba(232,209,203,0.34)] transition-colors duration-300 group-data-[active=true]:text-[rgba(232,209,203,0.6)] max-[1020px]:hidden"
+									>
+										{product.tagline}
+									</span>
+								</span>
+								<svg
+									class="mt-1 h-[10px] w-[10px] flex-none stroke-current text-cream opacity-0 transition-[opacity,translate] duration-300 ease-[var(--e-soft)] group-data-[active=true]:opacity-100 group-hover:translate-x-[2px] group-hover:-translate-y-[2px] max-[1020px]:hidden"
+									viewBox="0 0 10 10"
+									xmlns="http://www.w3.org/2000/svg"
+									aria-hidden="true"
+								>
+									<path d="M1 9 L9 1 M3 1 H9 V7" fill="none" stroke-width="1.2" />
+								</svg>
+								<span
+									class="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[rgba(232,209,203,0.7)] transition-transform duration-500 ease-[var(--e-soft)] group-data-[active=true]:scale-x-100"
+									aria-hidden="true"
+								></span>
+							</button>
+						))
+					}
+				</div>
+				<p
+					class="mb-0 mt-6 max-w-[36ch] text-[clamp(12px,0.9vw,14px)] leading-[1.6] text-[rgba(232,209,203,0.42)] max-[1020px]:hidden"
+				>
+					¿No ves tu rubro? La mayoría de los sistemas empiezan con un proceso
+					parecido. Cuéntanos cómo trabajas y lo armamos a medida.
+				</p>
+			</div>
+
+			<div class="relative max-[1020px]:order-2" data-system-frame>
+				<div class="grid" data-system-stack>
+					{
+						industries.map(({ product, console }, index) => (
+							<ConsolePanel
+								product={product}
+								spec={console}
+								index={index}
+								active={index === 0}
+							/>
+						))
+					}
+				</div>
+			</div>
+		</div>
+
+		<div
+			class="mt-[clamp(52px,7vw,96px)] grid grid-cols-[minmax(0,0.34fr)_minmax(0,1fr)_auto] items-center gap-[clamp(20px,3vw,48px)] border-t border-[rgba(232,209,203,0.14)] py-[clamp(26px,3vw,38px)] max-[1020px]:grid-cols-1 max-[1020px]:items-start"
+		>
+			<p class:list={[labelClass, eyebrowClass]}>STACK HABITUAL</p>
+			<ul class="m-0 flex list-none flex-wrap gap-x-[clamp(14px,2vw,28px)] gap-y-2 p-0">
+				{
+					stack.map((tech) => (
+						<li class="font-label-stratum text-[clamp(9px,0.72vw,11px)] font-bold tracking-[0.12em] text-[rgba(232,209,203,0.46)]">
+							{tech}
+						</li>
+					))
+				}
+			</ul>
+			<a
+				class:list={[
+					labelClass,
+					focusClass,
+					"group inline-flex items-center gap-3 border-b border-[rgba(232,209,203,0.36)] pb-[9px] text-[clamp(8.5px,0.66vw,10px)] tracking-[0.16em] text-cream transition-[color,border-color] duration-300 ease-[var(--e-soft)] hover:border-white hover:text-white",
+				]}
+				href="#contacto"
+				data-magnetic
+			>
+				<span>HABLEMOS DE TU SISTEMA</span>
+				<svg
+					class={arrowClass}
+					viewBox="0 0 10 10"
+					xmlns="http://www.w3.org/2000/svg"
+					aria-hidden="true"
+				>
+					<path d="M1 9 L9 1 M3 1 H9 V7" fill="none" stroke-width="1.2"></path>
+				</svg>
+			</a>
+		</div>
+	</div>
+</section>
+
+<script src="../scripts/services/index.ts"></script>

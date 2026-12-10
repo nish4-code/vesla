@@ -1,5 +1,6 @@
 ---
 import Wordmark from "./Wordmark.astro";
+import { contact, mailtoLink } from "../data/contact";
 
 const labelClass =
 	"font-label-stratum font-bold uppercase no-underline";
@@ -40,8 +41,9 @@ const focusClass =
 				<p
 					class="mb-8 mt-0 text-[clamp(13px,1vw,16px)] leading-[1.65] text-[rgba(232,209,203,0.58)]"
 				>
-					Contanos qué proceso querés ordenar, automatizar o construir. Te respondemos
-					con un diagnóstico inicial sin vueltas.
+					Cuéntanos cómo funciona tu operación, qué se repite y qué se pierde en el
+					camino. Te respondemos con un diagnóstico inicial y una primera etapa
+					concreta.
 				</p>
 				<a
 					class:list={[
@@ -49,9 +51,16 @@ const focusClass =
 						focusClass,
 						"button group flex h-[clamp(46px,4.6vw,54px)] w-full items-center justify-between bg-cream px-[clamp(18px,2vw,24px)] text-[clamp(9px,0.7vw,10.5px)] tracking-[0.16em] text-ink transition-colors duration-300 ease-[ease] hover:bg-[#f3e1dc] [clip-path:polygon(0_0,calc(100%-15px)_0,100%_15px,100%_100%,0_100%)]",
 					]}
-					href="mailto:hola@vesla.tech"
+					href={contact.whatsapp.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Escribir por WhatsApp al ${contact.whatsapp.display}`}
+					data-magnetic
 				>
-					<span>ESCRIBINOS</span>
+					<span class="flex items-center gap-3">
+						<span>WHATSAPP</span>
+						<span class="tracking-[0.08em] opacity-65">{contact.whatsapp.display}</span>
+					</span>
 					<svg
 						class="h-[11px] w-[11px] flex-none stroke-current transition-[translate] duration-300 ease-[var(--e-soft)] group-hover:translate-x-[2px] group-hover:-translate-y-[2px]"
 						viewBox="0 0 10 10"
@@ -67,9 +76,9 @@ const focusClass =
 						"mail mt-[18px] text-[clamp(8px,0.62vw,9.5px)] tracking-[0.1em] text-[rgba(232,209,203,0.36)]",
 					]}
 				>
-					O DIRECTO A <a
+					O ESCRIBE A <a
 						class:list={[focusClass, "text-[rgba(232,209,203,0.62)]"]}
-						href="mailto:hola@vesla.tech">HOLA@VESLA.TECH</a
+						href={mailtoLink()}>{contact.email.toUpperCase()}</a
 					>
 				</p>
 			</div>
@@ -97,7 +106,7 @@ const focusClass =
 					"copy m-0 text-center text-[clamp(8px,0.62vw,9.5px)] tracking-[0.12em] text-[rgba(232,209,203,0.32)] max-[680px]:text-left",
 				]}
 			>
-				© 2026 VESLA. BUENOS AIRES, ARGENTINA.
+				© 2026 VESLA. ABANCAY, APURÍMAC, PERÚ.
 			</p>
 			<nav
 				class="foot-links flex items-center justify-end gap-[clamp(14px,1.8vw,24px)] max-[680px]:justify-start"

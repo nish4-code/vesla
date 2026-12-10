@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-	title = "Vesla — Software para operar mejor",
-	description = "Diseñamos software a medida, facturación electrónica, automatización y productos digitales para que tu operación funcione mejor.",
+	title = "Vesla — Sistemas para restaurantes, gimnasios, veterinarias y comercios",
+	description = "Desarrollamos sistemas a medida y software de gestión para restaurantes, reservas, gimnasios, veterinarias y comercios. Abancay, Apurímac, Perú.",
 } = Astro.props;
 ---
 
@@ -22,7 +22,12 @@ const {
 	<body
 		class="min-h-full overflow-x-hidden bg-[#04070d] font-body-stratum antialiased [text-rendering:geometricPrecision]"
 	>
+		<div
+			class="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left scale-x-0 bg-[rgba(232,209,203,0.72)]"
+			data-scroll-progress
+			aria-hidden="true"></div>
 		<slot />
 		<script src="../scripts/layout/intro.ts"></script>
+		<script src="../scripts/motion/index.ts"></script>
 	</body>
 </html>

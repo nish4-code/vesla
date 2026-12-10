@@ -1,0 +1,192 @@
+---
+import type { ConsoleSpec, ConsoleTone } from "../../data/industries";
+import type { Product } from "../../data/products";
+
+interface Props {
+	product: Product;
+	spec: ConsoleSpec;
+	index: number;
+	active: boolean;
+}
+
+const { product, spec, index, active } = Astro.props;
+
+const labelClass = "font-label-stratum font-bold uppercase no-underline";
+const focusClass =
+	"focus-visible:[outline:1px_solid_rgba(232,209,203,0.6)] focus-visible:[outline-offset:5px]";
+const toneClass: Record<ConsoleTone, string> = {
+	live: "border-[rgba(201,214,184,0.28)] bg-[rgba(201,214,184,0.08)] text-[rgba(201,214,184,0.92)]",
+	neutral:
+		"border-[rgba(232,209,203,0.16)] bg-[rgba(232,209,203,0.04)] text-[rgba(232,209,203,0.56)]",
+	alert:
+		"border-[rgba(232,163,154,0.3)] bg-[rgba(232,163,154,0.08)] text-[rgba(232,163,154,0.92)]",
+};
+const pad = (value: number) => String(value).padStart(2, "0");
+---
+
+<article
+	class:list={[
+		"col-start-1 row-start-1 flex flex-col",
+		active ? "visible z-10" : "pointer-events-none invisible z-0",
+	]}
+	role="tabpanel"
+	id={`system-panel-${product.slug}`}
+	aria-labelledby={`system-tab-${product.slug}`}
+	aria-hidden={!active}
+	data-system-panel={index}
+	inert={!active}
+>
+	<div
+		class="relative overflow-hidden border border-[rgba(232,209,203,0.18)] bg-[#070b12] shadow-[0_30px_80px_-50px_rgba(0,0,0,0.9)]"
+	>
+		<div
+			class="flex items-center justify-between gap-4 border-b border-[rgba(232,209,203,0.14)] bg-[rgba(232,209,203,0.03)] px-[clamp(14px,1.8vw,22px)] py-3"
+		>
+			<div class="flex min-w-0 items-center gap-2.5">
+				<span class="h-1.5 w-1.5 flex-none rounded-full bg-[#c9d6b8]"></span>
+				<span
+					class="truncate font-label-stratum text-[clamp(9px,0.7vw,10.5px)] font-bold tracking-[0.18em] text-[rgba(232,209,203,0.82)]"
+					>{spec.app}</span
+				>
+			</div>
+			<span
+				class="flex flex-none items-center gap-2 font-label-stratum text-[7.5px] font-bold tracking-[0.14em] text-[rgba(201,214,184,0.9)]"
+			>
+				<span class="relative flex h-1.5 w-1.5">
+					<span
+						class="absolute inline-flex h-full w-full rounded-full bg-[#c9d6b8] opacity-50"
+						data-system-ping></span>
+					<span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#c9d6b8]"
+					></span>
+				</span>
+				EN LÍNEA
+			</span>
+		</div>
+
+		<div class="p-[clamp(14px,1.9vw,24px)]">
+			<div class="flex items-baseline justify-between gap-4">
+				<p class="m-0 text-[clamp(11px,0.85vw,13px)] text-[rgba(232,209,203,0.5)]">
+					{spec.subtitle}
+				</p>
+				<span
+					class="font-label-stratum text-[7.5px] font-bold tracking-[0.14em] text-[rgba(232,209,203,0.28)]"
+					>HOY</span
+				>
+			</div>
+
+			<div
+				class="mt-4 grid grid-cols-3 border border-[rgba(232,209,203,0.14)] bg-[rgba(232,209,203,0.015)]"
+			>
+				{
+					spec.metrics.map((metric, metricIndex) => (
+						<div
+							class:list={[
+								"px-3 py-3",
+								metricIndex < spec.metrics.length - 1 &&
+									"border-r border-[rgba(232,209,203,0.12)]",
+							]}
+							data-system-metric
+						>
+							<p class="m-0 font-label-stratum text-[7.5px] font-bold tracking-[0.16em] text-[rgba(232,209,203,0.36)]">
+								{metric.label}
+							</p>
+							<p class="mb-0 mt-1.5 font-label-stratum text-[clamp(15px,1.6vw,22px)] font-bold leading-none text-cream">
+								{metric.value}
+							</p>
+						</div>
+					))
+				}
+			</div>
+
+			<div class="mt-4 border border-[rgba(232,209,203,0.14)] px-3 pb-3 pt-3">
+				<div class="flex items-center justify-between gap-3">
+					<p
+						class="m-0 font-label-stratum text-[7.5px] font-bold tracking-[0.16em] text-[rgba(232,209,203,0.36)]"
+					>
+						{spec.chartLabel}
+					</p>
+					<span
+						class="font-label-stratum text-[7.5px] font-bold tracking-[0.12em] text-[rgba(232,209,203,0.26)]"
+						>ÚLTIMAS {pad(spec.bars.length)} FRANJAS</span
+					>
+				</div>
+				<div class="mt-3 flex h-[76px] items-end gap-1.5">
+					{
+						spec.bars.map((bar) => (
+							<div class="flex h-full flex-1 flex-col justify-end gap-1.5">
+								<span
+									class="block w-full origin-bottom flex-none bg-[linear-gradient(to_top,rgba(232,209,203,0.16),rgba(232,209,203,0.58))]"
+									style={`height:${Math.min(72, bar.value)}%`}
+									data-system-bar
+								/>
+								<span class="text-center font-label-stratum text-[7px] font-bold tracking-[0.06em] text-[rgba(232,209,203,0.3)]">
+									{bar.label}
+								</span>
+							</div>
+						))
+					}
+				</div>
+			</div>
+
+			<ul
+				class="m-0 mt-4 list-none divide-y divide-[rgba(232,209,203,0.1)] border-y border-[rgba(232,209,203,0.1)] p-0"
+			>
+				{
+					spec.rows.map((row) => (
+						<li class="flex items-center justify-between gap-3 py-2.5" data-system-row>
+							<span class="min-w-0">
+								<span class="block truncate text-[clamp(11px,0.84vw,12.5px)] leading-tight text-[rgba(232,209,203,0.82)]">
+									{row.primary}
+								</span>
+								<span class="mt-0.5 block truncate text-[clamp(9px,0.68vw,10.5px)] leading-tight text-[rgba(232,209,203,0.38)]">
+									{row.secondary}
+								</span>
+							</span>
+							<span
+								class:list={[
+									toneClass[row.tone],
+									"flex-none border px-1.5 py-1 font-label-stratum text-[7px] font-bold tracking-[0.1em]",
+								]}
+							>
+								{row.status}
+							</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+
+	<ul class="m-0 mt-5 grid list-none grid-cols-2 gap-x-5 gap-y-2 p-0 max-[560px]:grid-cols-1">
+		{
+			product.features.map((feature) => (
+				<li
+					class="relative pl-3.5 text-[clamp(10.5px,0.78vw,12px)] leading-[1.4] text-[rgba(232,209,203,0.5)] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:bg-[rgba(232,209,203,0.32)] before:content-['']"
+					data-system-feature
+				>
+					{feature}
+				</li>
+			))
+		}
+	</ul>
+
+	<a
+		class:list={[
+			labelClass,
+			focusClass,
+			"group mt-5 inline-flex items-center gap-3 self-start border-b border-[rgba(232,209,203,0.36)] pb-[9px] text-[clamp(8.5px,0.66vw,10px)] tracking-[0.16em] text-cream transition-[color,border-color] duration-300 ease-[var(--e-soft)] hover:border-white hover:text-white",
+		]}
+		href={product.href}
+		data-magnetic
+	>
+		<span>{product.cta}</span>
+		<svg
+			class="h-[10px] w-[10px] flex-none stroke-current transition-[translate] duration-300 ease-[var(--e-soft)] group-hover:translate-x-[2px] group-hover:-translate-y-[2px]"
+			viewBox="0 0 10 10"
+			xmlns="http://www.w3.org/2000/svg"
+			aria-hidden="true"
+		>
+			<path d="M1 9 L9 1 M3 1 H9 V7" fill="none" stroke-width="1.2"></path>
+		</svg>
+	</a>
+</article>

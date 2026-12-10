@@ -23,19 +23,19 @@ const pad = (value: number) => String(value).padStart(2, "0");
 		<header
 			class="grid grid-cols-[minmax(160px,0.52fr)_minmax(0,1fr)_minmax(0,0.72fr)] items-end gap-[clamp(20px,3vw,52px)] border-b border-[rgba(232,209,203,0.14)] py-[clamp(62px,8vw,124px)] max-[1020px]:grid-cols-1 max-[1020px]:gap-[18px]"
 		>
-			<p class:list={[labelClass, eyebrowClass]}>PRODUCTOS / 01—06</p>
+			<p class:list={[labelClass, eyebrowClass]}>SISTEMAS / 01—06</p>
 			<h2
 				class="m-0 max-w-[13ch] text-[clamp(34px,4.8vw,72px)] font-normal uppercase leading-[0.94] tracking-[-0.04em]"
 				id="productos-title"
 			>
-				Elegí por dónde <span class="text-white">empezar</span>.
+				Elige por dónde <span class="text-white">empezar</span>.
 			</h2>
 			<div>
 				<p
 					class="m-0 max-w-[38ch] text-[clamp(13px,0.96vw,15.5px)] leading-[1.65] text-[rgba(232,209,203,0.56)] max-[1020px]:max-w-[52ch]"
 				>
-					Seis productos, una misma lógica: menos fricción, más control. Recorré el
-					catálogo y abrí el que necesites.
+					Seis sistemas, una misma lógica: menos fricción, más control. Recorre el
+					catálogo y abre el que necesites.
 				</p>
 				<p
 					class:list={[
@@ -85,7 +85,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 				class="relative flex h-full flex-col px-[clamp(20px,6vw,96px)] pb-[clamp(18px,2.4vw,32px)] pt-[clamp(78px,8vw,108px)]"
 			>
 				<div class="flex items-center justify-between gap-6">
-					<p class:list={[labelClass, eyebrowClass]}>CATÁLOGO / 06 PRODUCTOS</p>
+					<p class:list={[labelClass, eyebrowClass]}>CATÁLOGO / 06 SISTEMAS</p>
 					<p
 						class:list={[
 							labelClass,
@@ -121,7 +121,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 										<p class:list={[labelClass, eyebrowClass]}>
 											{pad(index + 1)} / {product.rail}
 										</p>
-										<h3 class="mb-0 mt-4 text-[clamp(38px,6.6vw,104px)] font-normal uppercase leading-[0.88] tracking-[-0.05em]">
+										<h3 class="mb-0 mt-4 text-[clamp(36px,6vw,96px)] font-normal uppercase leading-[0.88] tracking-[-0.05em]">
 											<span class="block">{product.headline[0]}</span>
 											<span class="block text-[rgba(232,209,203,0.38)]">
 												{product.headline[1]}
@@ -176,7 +176,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 					</div>
 					<nav
 						class="mt-[clamp(12px,1.4vw,18px)] grid grid-cols-6 gap-1"
-						aria-label="Productos"
+						aria-label="Sistemas"
 					>
 						{products.map((product, index) => (
 							<button

@@ -1,5 +1,5 @@
 export const contact = {
-	email: "hola@vesla.tech",
+	email: "vesla.contact@gmail.com",
 	whatsapp: {
 		number: "51929918682",
 		display: "+51 929 918 682",

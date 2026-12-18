@@ -1,6 +1,6 @@
 ---
 import HeroLayout from "../../layouts/HeroLayout.astro";
-import Wordmark from "../../components/Wordmark.astro";
+import PageHeader from "../../components/PageHeader.astro";
 import Footer from "../../components/Footer.astro";
 import { products } from "../../data/products";
 import { contact, mailtoLink, whatsappLink } from "../../data/contact";
@@ -19,13 +19,6 @@ const whatsapp = whatsappLink(`Hola, quiero hablar sobre ${product.name}.`);
 const labelClass = "font-label-stratum font-bold uppercase no-underline";
 const focusClass =
 	"focus-visible:[outline:1px_solid_rgba(232,209,203,0.6)] focus-visible:[outline-offset:5px]";
-const navLinks = [
-	{ href: "/#nosotros", label: "ABOUT" },
-	{ href: "/#productos", label: "SISTEMAS" },
-	{ href: "/#servicios", label: "SERVICIOS" },
-	{ href: "/#proceso", label: "PROCESO" },
-	{ href: "#contacto", label: "CONTACTO" },
-];
 ---
 
 <HeroLayout
@@ -35,48 +28,7 @@ const navLinks = [
 	<main
 		class="product-page bg-[radial-gradient(circle_at_76%_0%,rgba(232,209,203,0.06),transparent_30%)] bg-[#04070d] text-cream"
 	>
-		<header
-			class="product-nav mx-auto flex w-[min(1240px,calc(100%-clamp(40px,8vw,128px)))] items-center justify-between gap-7 border-b border-[rgba(232,209,203,0.14)] py-[clamp(22px,3vw,34px)] max-[560px]:w-[calc(100%-40px)]"
-		>
-			<a
-				class:list={[
-					"logo",
-					focusClass,
-					"block text-cream",
-				]}
-				href="/"
-				aria-label="Vesla — inicio"
-			>
-				<Wordmark class="block h-auto w-[106px] fill-current" />
-			</a>
-			<nav
-				class="flex gap-[clamp(16px,2.6vw,34px)] max-[900px]:hidden"
-				aria-label="Principal"
-			>
-				{navLinks.map((link) => (
-					<a
-						class:list={[
-							labelClass,
-							focusClass,
-							"text-[clamp(8.5px,0.66vw,10px)] tracking-[0.14em] text-[rgba(232,209,203,0.58)] transition-colors duration-[250ms] ease-[ease] hover:text-white",
-						]}
-						href={link.href}
-					>
-						{link.label}
-					</a>
-				))}
-			</nav>
-			<a
-				class:list={[
-					labelClass,
-					focusClass,
-					"back whitespace-nowrap text-[clamp(8px,0.62vw,9.5px)] tracking-[0.14em] text-[rgba(232,209,203,0.44)] transition-colors duration-[250ms] ease-[ease] hover:text-white",
-				]}
-				href="/#productos"
-			>
-				VOLVER A SISTEMAS ↗
-			</a>
-		</header>
+		<PageHeader backHref="/#productos" backLabel="VOLVER A SISTEMAS" />
 
 		<section
 			class="product-hero mx-auto w-[min(1240px,calc(100%-clamp(40px,8vw,128px)))] pt-[clamp(64px,9vw,136px)] pb-[clamp(56px,7vw,100px)] max-[560px]:w-[calc(100%-40px)]"

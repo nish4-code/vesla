@@ -1,0 +1,194 @@
+---
+import HeroLayout from "../layouts/HeroLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+import Prose from "../components/Prose.astro";
+import { contact, mailtoLink } from "../data/contact";
+
+const labelClass = "font-label-stratum font-bold uppercase no-underline";
+const focusClass =
+	"focus-visible:[outline:1px_solid_rgba(232,209,203,0.6)] focus-visible:[outline-offset:5px]";
+const containerClass =
+	"mx-auto w-[min(1240px,calc(100%-clamp(40px,8vw,128px)))] max-[680px]:w-[calc(100%-40px)]";
+const email = contact.email;
+---
+
+<HeroLayout
+	title="Términos y condiciones — Vesla"
+	description="Términos y condiciones de uso de vesla.lat y sus subdominios informativos: propiedad intelectual, contenido, enlaces de terceros y limitación de responsabilidad."
+	canonical="/terminos"
+>
+	<div
+		class="relative min-h-screen overflow-hidden bg-[#04070d] bg-[radial-gradient(circle_at_80%_2%,rgba(232,209,203,0.055),transparent_30%)] text-cream"
+	>
+		<div
+			class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(232,209,203,0.024)_1px,transparent_1px),linear-gradient(90deg,rgba(232,209,203,0.024)_1px,transparent_1px)] bg-[length:88px_88px] [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_56%,transparent)]"
+			aria-hidden="true"
+		></div>
+
+		<div class="relative">
+			<PageHeader backHref="/" backLabel="VOLVER AL INICIO" />
+
+			<main>
+				<article>
+					<header
+						class:list={[containerClass, "pb-[clamp(36px,4.5vw,60px)] pt-[clamp(52px,7vw,104px)]"]}
+					>
+						<p
+							class:list={[
+								labelClass,
+								"m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.18em] text-[rgba(232,209,203,0.5)]",
+							]}
+						>
+							LEGAL / TÉRMINOS
+						</p>
+						<h1
+							class="mb-0 mt-5 max-w-[18ch] text-[clamp(38px,5.6vw,86px)] font-normal uppercase leading-[0.92] tracking-[-0.045em]"
+						>
+							Términos y <span class="text-white">condiciones</span>.
+						</h1>
+						<p
+							class="mb-0 mt-6 text-[clamp(11px,0.8vw,13px)] leading-[1.6] text-[rgba(232,209,203,0.44)]"
+						>
+							Última actualización: 18 de diciembre de 2026
+						</p>
+					</header>
+
+					<div
+						class:list={[
+							containerClass,
+							"border-t border-[rgba(232,209,203,0.14)] pb-[clamp(72px,9vw,128px)] pt-[clamp(42px,5vw,72px)]",
+						]}
+					>
+						<Prose>
+							<p>
+								Estos términos regulan el acceso y uso de <strong>vesla.lat</strong>{" "}
+								y sus subdominios informativos, incluido el portal Kipu
+								(<a
+									href="https://kipu.vesla.lat"
+									target="_blank"
+									rel="noopener noreferrer"
+									class:list={[focusClass]}>kipu.vesla.lat</a
+								>). Al navegar o utilizar el sitio aceptas estas condiciones. Si no
+								estás de acuerdo, te pedimos no utilizarlo.
+							</p>
+
+							<h2>Objeto y alcance</h2>
+							<p>
+								Vesla pone a disposición un sitio informativo sobre sus servicios de
+								desarrollo de software, artículos de blog y enlaces a proyectos
+								propios. El sitio tiene finalidad informativa y comercial; no
+								constituye una oferta contractual vinculante hasta que exista una
+								propuesta escrita aceptada por ambas partes.
+							</p>
+
+							<h2>Uso permitido</h2>
+							<p>
+								Puedes navegar el sitio y compartir sus enlaces para fines
+								personales o profesionales lícitos. No está permitido:
+							</p>
+							<ul>
+								<li>
+									Usar el sitio para actividades ilegales, fraudulentas o que
+									vulneren derechos de terceros.
+								</li>
+								<li>
+									Intentar acceder sin autorización a sistemas, servidores o áreas
+									restringidas.
+								</li>
+								<li>
+									Extraer contenido de forma masiva o automatizada que afecte el
+									funcionamiento del sitio.
+								</li>
+								<li>
+									Suplantar la identidad de Vesla o de terceros.
+								</li>
+							</ul>
+
+							<h2>Propiedad intelectual</h2>
+							<p>
+								La marca Vesla, el diseño del sitio, los textos, el código, los
+								gráficos, los logotipos y los artículos publicados son propiedad de
+								Vesla o se utilizan con autorización. Queda prohibida su
+								reproducción, distribución, modificación o uso comercial sin
+								autorización previa y por escrito, salvo citas breves con atribución
+								y enlace a la fuente original.
+							</p>
+							<p>
+								Los nombres, marcas y contenidos de terceros que aparezcan en
+								enlaces o referencias pertenecen a sus respectivos titulares.
+							</p>
+
+							<h2>Contenido informativo y presupuestos</h2>
+							<p>
+								Los artículos del blog y las descripciones de servicios buscan
+								orientar sobre desarrollo web, automatización y gestión. Aunque
+								procuramos que la información sea precisa y esté actualizada, no
+								garantizamos que aplique a cada caso particular. Las decisiones que
+								tomes a partir del contenido son de tu responsabilidad.
+							</p>
+							<p>
+								Los alcances, plazos y precios de cada proyecto se definen en una
+								propuesta o contrato específico. Cualquier estimación general del
+								sitio es referencial.
+							</p>
+
+							<h2>Enlaces a sitios y servicios de terceros</h2>
+							<p>
+								El sitio puede incluir enlaces a plataformas externas, fuentes
+								oficiales o portales como Kipu. No controlamos ni garantizamos la
+								disponibilidad, exactitud o seguridad de sitios de terceros, y no
+								somos responsables de sus contenidos o políticas. Verificar la
+								información en la fuente oficial antes de tomar una decisión es
+								responsabilidad del usuario.
+							</p>
+
+							<h2>Publicidad</h2>
+							<p>
+								El sitio puede mostrar anuncios de terceros, incluido Google
+								AdSense. La publicación de un anuncio no implica respaldo de Vesla
+								hacia el anunciante ni responsabilidad por sus productos o
+								servicios. El uso de cookies publicitarias se explica en nuestra
+								<a href="/privacidad">política de privacidad</a>.
+							</p>
+
+							<h2>Limitación de responsabilidad</h2>
+							<p>
+								El sitio se ofrece «tal cual» y «según disponibilidad». En la medida
+								permitida por la ley, Vesla no será responsable por daños indirectos,
+								lucro cesante, pérdida de datos o interrupciones derivadas del uso o
+								la imposibilidad de uso del sitio, ni por errores u omisiones en
+								contenidos informativos. Nos reservamos el derecho de corregir,
+								actualizar o retirar contenido sin previo aviso.
+							</p>
+
+							<h2>Modificaciones</h2>
+							<p>
+								Podemos actualizar estos términos para reflejar cambios en los
+								servicios o en la normativa aplicable. La versión vigente será la
+								publicada en esta página con su fecha de actualización.
+							</p>
+
+							<h2>Ley aplicable y jurisdicción</h2>
+							<p>
+								Estos términos se rigen por las leyes de la República del Perú.
+								Cualquier controversia derivada de su interpretación o cumplimiento
+								se someterá a los tribunales competentes de Abancay, Apurímac, Perú.
+							</p>
+
+							<h2>Contacto</h2>
+							<p>
+								Si tienes dudas sobre estas condiciones, escríbenos a
+								<a href={mailtoLink("Consulta sobre términos y condiciones")}
+									>{email}</a
+								>.
+							</p>
+						</Prose>
+					</div>
+				</article>
+			</main>
+
+			<Footer />
+		</div>
+	</div>
+</HeroLayout>

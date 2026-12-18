@@ -1,0 +1,220 @@
+---
+import HeroLayout from "../layouts/HeroLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+import Prose from "../components/Prose.astro";
+import { contact, mailtoLink } from "../data/contact";
+
+const labelClass = "font-label-stratum font-bold uppercase no-underline";
+const focusClass =
+	"focus-visible:[outline:1px_solid_rgba(232,209,203,0.6)] focus-visible:[outline-offset:5px]";
+const containerClass =
+	"mx-auto w-[min(1240px,calc(100%-clamp(40px,8vw,128px)))] max-[680px]:w-[calc(100%-40px)]";
+const email = contact.email;
+---
+
+<HeroLayout
+	title="Política de privacidad — Vesla"
+	description="Política de privacidad de Vesla: datos que recopilamos, uso de cookies analíticas, publicidad de terceros y cookies de Google AdSense, y cómo ejercer tus derechos."
+	canonical="/privacidad"
+>
+	<div
+		class="relative min-h-screen overflow-hidden bg-[#04070d] bg-[radial-gradient(circle_at_80%_2%,rgba(232,209,203,0.055),transparent_30%)] text-cream"
+	>
+		<div
+			class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(232,209,203,0.024)_1px,transparent_1px),linear-gradient(90deg,rgba(232,209,203,0.024)_1px,transparent_1px)] bg-[length:88px_88px] [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_56%,transparent)]"
+			aria-hidden="true"
+		></div>
+
+		<div class="relative">
+			<PageHeader backHref="/" backLabel="VOLVER AL INICIO" />
+
+			<main>
+				<article>
+					<header
+						class:list={[containerClass, "pb-[clamp(36px,4.5vw,60px)] pt-[clamp(52px,7vw,104px)]"]}
+					>
+						<p
+							class:list={[
+								labelClass,
+								"m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.18em] text-[rgba(232,209,203,0.5)]",
+							]}
+						>
+							LEGAL / PRIVACIDAD
+						</p>
+						<h1
+							class="mb-0 mt-5 max-w-[16ch] text-[clamp(38px,5.6vw,86px)] font-normal uppercase leading-[0.92] tracking-[-0.045em]"
+						>
+							Política de <span class="text-white">privacidad</span>.
+						</h1>
+						<p
+							class="mb-0 mt-6 text-[clamp(11px,0.8vw,13px)] leading-[1.6] text-[rgba(232,209,203,0.44)]"
+						>
+							Última actualización: 18 de diciembre de 2026
+						</p>
+					</header>
+
+					<div
+						class:list={[
+							containerClass,
+							"border-t border-[rgba(232,209,203,0.14)] pb-[clamp(72px,9vw,128px)] pt-[clamp(42px,5vw,72px)]",
+						]}
+					>
+						<Prose>
+							<p>
+								Esta política explica qué información recopila <strong>Vesla</strong>{" "}
+								en el sitio <strong>vesla.lat</strong> y sus subdominios
+								informativos, para qué la usamos y cómo puedes controlarla. Al
+								navegar por el sitio aceptas las prácticas descritas aquí.
+							</p>
+
+							<h2>Responsable del sitio</h2>
+							<p>
+								Vesla es un estudio de desarrollo de software con base en Abancay,
+								Apurímac, Perú. Para cualquier consulta sobre esta política o sobre
+								tus datos personales puedes escribir a
+								<a href={mailtoLink()}>{email}</a>.
+							</p>
+
+							<h2>Datos que recopilamos</h2>
+							<p>
+								Recopilamos únicamente la información necesaria para responder tus
+								consultas y operar el sitio:
+							</p>
+							<ul>
+								<li>
+									<strong>Datos que nos facilitas:</strong> nombre, correo
+									electrónico, número de teléfono, empresa y descripción de tu
+									proyecto cuando nos escribes por correo, WhatsApp o un formulario
+									de contacto.
+								</li>
+								<li>
+									<strong>Datos técnicos de navegación:</strong> dirección IP, tipo
+									de navegador, dispositivo, páginas visitadas, fecha y hora de
+									acceso, y cookies o tecnologías similares.
+								</li>
+								<li>
+									<strong>Comunicaciones:</strong> el contenido de los mensajes que
+									nos envías para atender una cotización, soporte o consulta.
+								</li>
+							</ul>
+							<p>
+								No solicitamos datos sensibles ni información de menores de edad.
+								No vendemos ni alquilamos tus datos personales.
+							</p>
+
+							<h2>Finalidad y conservación</h2>
+							<p>
+								Usamos los datos para responder consultas, elaborar propuestas,
+								prestar servicios contratados, mantener la seguridad del sitio y
+								medir su funcionamiento. Conservamos la información solo durante el
+								tiempo necesario para esos fines o mientras exista una obligación
+								legal.
+							</p>
+							<p>
+								El tratamiento se apoya en tu consentimiento y en el interés legítimo
+								de atender el servicio solicitado, conforme a la Ley N.º 29733,
+								Ley de Protección de Datos Personales del Perú.
+							</p>
+
+							<h2>Cookies y herramientas analíticas</h2>
+							<p>
+								El sitio puede utilizar cookies técnicas necesarias para su
+								funcionamiento y cookies analíticas para entender qué páginas se
+								visitan y mejorar la experiencia. Si se activan herramientas como
+								Google Analytics, estas pueden registrar datos de uso de forma
+								agregada.
+							</p>
+							<p>
+								Puedes bloquear o eliminar cookies desde la configuración de tu
+								navegador. Ten en cuenta que algunas funciones podrían dejar de
+								comportarse como se espera.
+							</p>
+
+							<h2>Publicidad de terceros y cookies de Google AdSense</h2>
+							<p>
+								Este sitio puede mostrar anuncios publicitarios de terceros,
+								incluido <strong>Google AdSense</strong>, para financiar su
+								mantenimiento. Los proveedores externos, incluido Google, utilizan
+								cookies para publicar anuncios basados en visitas anteriores del
+								usuario a este u otros sitios web.
+							</p>
+							<ul>
+								<li>
+									Google utiliza la cookie <strong>DoubleClick DART</strong> y otras
+									cookies publicitarias para mostrar anuncios personalizados en
+									función de tu actividad de navegación.
+								</li>
+								<li>
+									La publicidad personalizada permite que los anuncios se adapten a
+									tus intereses; la publicidad no personalizada se basa en el
+									contenido de la página y en datos generales como la ubicación
+									aproximada.
+								</li>
+								<li>
+									Puedes desactivar la publicidad personalizada de Google desde la
+									<a
+										href="https://adssettings.google.com"
+										target="_blank"
+										rel="noopener noreferrer"
+										class:list={[focusClass]}
+										>Configuración de anuncios de Google</a
+									>.
+								</li>
+								<li>
+									También puedes gestionar las cookies de proveedores externos en
+									<a
+										href="https://www.aboutads.info/choices/"
+										target="_blank"
+										rel="noopener noreferrer"
+										class:list={[focusClass]}
+										>aboutads.info/choices</a
+									>{" "}
+									o desde la configuración de tu navegador.
+								</li>
+							</ul>
+							<p>
+								Si desactivas las cookies, es posible que los anuncios que veas no
+								estén relacionados con tus intereses, pero el sitio seguirá
+								funcionando.
+							</p>
+
+							<h2>Enlaces a sitios de terceros</h2>
+							<p>
+								El sitio incluye enlaces a servicios externos, como Kipu
+								(<a
+									href="https://kipu.vesla.lat"
+									target="_blank"
+									rel="noopener noreferrer"
+									class:list={[focusClass]}>kipu.vesla.lat</a
+								>) o plataformas de mensajería. No somos responsables de las
+								prácticas de privacidad de sitios que no gestionamos; te
+								recomendamos revisar sus propias políticas.
+							</p>
+
+							<h2>Tus derechos</h2>
+							<p>
+								Puedes ejercer tus derechos de acceso, rectificación, cancelación y
+								oposición (ARCO) escribiendo a
+								<a href={mailtoLink("Solicitud de datos personales")}>{email}</a>{" "}
+								con el asunto «Protección de datos». Responderemos en los plazos
+								que establece la normativa peruana. También puedes presentar una
+								reclamación ante la Autoridad Nacional de Protección de Datos
+								Personales.
+							</p>
+
+							<h2>Cambios en esta política</h2>
+							<p>
+								Podemos actualizar esta política cuando cambien las herramientas del
+								sitio o las obligaciones legales. Publicaremos la versión vigente
+								en esta página con su fecha de actualización.
+							</p>
+						</Prose>
+					</div>
+				</article>
+			</main>
+
+			<Footer />
+		</div>
+	</div>
+</HeroLayout>

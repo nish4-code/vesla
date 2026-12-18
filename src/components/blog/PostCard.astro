@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../../utils/date";
+
+interface Props {
+	post: CollectionEntry<"blog">;
+	index: number;
+}
+
+const { post, index } = Astro.props;
+const labelClass = "font-label-stratum font-bold uppercase no-underline";
+const focusClass =
+	"focus-visible:[outline:1px_solid_rgba(232,209,203,0.6)] focus-visible:[outline-offset:5px]";
+const pad = (value: number) => String(value).padStart(2, "0");
+---
+
+<article class="border-b border-[rgba(232,209,203,0.14)]">
+	<a
+		class:list={[
+			"group grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-[clamp(18px,3vw,48px)] gap-y-4 py-[clamp(26px,3.4vw,46px)] no-underline",
+			focusClass,
+		]}
+		href={`/blog/${post.id}`}
+	>
+		<span
+			class:list={[
+				labelClass,
+				"pt-[0.45em] text-[clamp(9px,0.72vw,11px)] tracking-[0.14em] text-[rgba(232,209,203,0.3)] transition-colors duration-300 group-hover:text-cream",
+			]}
+		>
+			{pad(index + 1)}
+		</span>
+		<span class="block min-w-0">
+			<span
+				class:list={[
+					labelClass,
+					"flex flex-wrap items-center gap-x-3 gap-y-1 text-[clamp(8px,0.62vw,9.5px)] tracking-[0.16em] text-[rgba(232,209,203,0.42)]",
+				]}
+			>
+				<span>{post.data.category}</span>
+				<span class="h-1 w-1 rotate-45 bg-[rgba(232,209,203,0.3)]" aria-hidden="true"
+				></span>
+				<span><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></span>
+				<span class="h-1 w-1 rotate-45 bg-[rgba(232,209,203,0.3)]" aria-hidden="true"
+				></span>
+				<span>{post.data.readingTime} MIN DE LECTURA</span>
+			</span>
+			<h2
+				class="mb-0 mt-4 max-w-[26ch] text-[clamp(24px,2.8vw,42px)] font-normal uppercase leading-[1.02] tracking-[-0.03em] text-cream transition-colors duration-300 group-hover:text-white"
+			>
+				{post.data.title}
+			</h2>
+			<p
+				class="mb-0 mt-4 max-w-[62ch] text-[clamp(13.5px,1vw,16px)] leading-[1.65] text-[rgba(232,209,203,0.56)]"
+			>
+				{post.data.description}
+			</p>
+		</span>
+		<svg
+			class="mt-1 h-[clamp(12px,1vw,15px)] w-[clamp(12px,1vw,15px)] flex-none stroke-current text-[rgba(232,209,203,0.44)] transition-[translate,color] duration-300 ease-[var(--e-soft)] group-hover:translate-x-[3px] group-hover:-translate-y-[3px] group-hover:text-white max-[560px]:hidden"
+			viewBox="0 0 10 10"
+			xmlns="http://www.w3.org/2000/svg"
+			aria-hidden="true"
+		>
+			<path d="M1 9 L9 1 M3 1 H9 V7" fill="none" stroke-width="1.2"></path>
+		</svg>
+	</a>
+</article>

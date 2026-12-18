@@ -1,0 +1,202 @@
+---
+import HeroLayout from "../layouts/HeroLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+import { contact, mailtoLink, whatsappLink } from "../data/contact";
+
+const labelClass = "font-label-stratum font-bold uppercase no-underline";
+const focusClass =
+	"focus-visible:[outline:1px_solid_rgba(232,209,203,0.6)] focus-visible:[outline-offset:5px]";
+const containerClass =
+	"mx-auto w-[min(1240px,calc(100%-clamp(40px,8vw,128px)))] max-[680px]:w-[calc(100%-40px)]";
+const whatsapp = whatsappLink("Hola, quiero conversar sobre un proyecto.");
+const email = contact.email;
+---
+
+<HeroLayout
+	title="Contacto — Vesla"
+	description="Escríbenos a vesla.contact@gmail.com o por WhatsApp para conversar sobre tu sistema o proyecto. Respondemos en 24 a 48 horas hábiles."
+	canonical="/contacto"
+>
+	<div
+		class="relative min-h-screen overflow-hidden bg-[#04070d] bg-[radial-gradient(circle_at_80%_2%,rgba(232,209,203,0.06),transparent_32%)] text-cream"
+	>
+		<div
+			class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(232,209,203,0.024)_1px,transparent_1px),linear-gradient(90deg,rgba(232,209,203,0.024)_1px,transparent_1px)] bg-[length:88px_88px] [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_66%,transparent)]"
+			aria-hidden="true"
+		></div>
+
+		<div class="relative">
+			<PageHeader backHref="/" backLabel="VOLVER AL INICIO" />
+
+			<main>
+				<section
+					class:list={[containerClass, "pb-[clamp(38px,5vw,64px)] pt-[clamp(52px,7vw,104px)]"]}
+					aria-labelledby="contacto-title"
+				>
+					<p
+						class:list={[
+							labelClass,
+							"m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.18em] text-[rgba(232,209,203,0.5)]",
+						]}
+					>
+						CONTACTO / HABLEMOS
+					</p>
+					<h1
+						class="mb-0 mt-5 max-w-[15ch] text-[clamp(38px,5.6vw,86px)] font-normal uppercase leading-[0.92] tracking-[-0.045em]"
+						id="contacto-title"
+					>
+						Cuéntanos qué <span class="text-white">quieres ordenar</span>.
+					</h1>
+					<p
+						class="mb-0 mt-[clamp(20px,2.4vw,32px)] max-w-[58ch] text-[clamp(14px,1.05vw,17px)] leading-[1.68] text-[rgba(232,209,203,0.6)]"
+					>
+						Estamos en Abancay, Apurímac, y trabajamos con negocios de todo el
+						Perú. Escríbenos por correo o WhatsApp con un resumen de tu operación.
+					</p>
+				</section>
+
+				<section
+					class:list={[
+						containerClass,
+						"grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-start gap-[clamp(28px,4vw,64px)] border-t border-[rgba(232,209,203,0.14)] pb-[clamp(72px,9vw,128px)] pt-[clamp(42px,5vw,72px)] max-[900px]:grid-cols-1",
+					]}
+					aria-label="Datos de contacto"
+				>
+					<div class="border border-[rgba(232,209,203,0.16)] bg-[rgba(232,209,203,0.025)] p-[clamp(24px,3.2vw,44px)]">
+						<p
+							class:list={[
+								labelClass,
+								"m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.18em] text-[rgba(232,209,203,0.46)]",
+							]}
+						>
+							CORREO ELECTRÓNICO
+						</p>
+						<a
+							class:list={[
+								focusClass,
+								"group mt-4 inline-flex flex-wrap items-center gap-x-4 gap-y-2 break-all text-[clamp(24px,3.4vw,50px)] font-normal leading-[1.05] tracking-[-0.035em] text-cream no-underline transition-colors duration-300 hover:text-white",
+							]}
+							href={mailtoLink()}
+						>
+							<span>{email}</span>
+							<svg
+								class="h-[clamp(14px,1.3vw,20px)] w-[clamp(14px,1.3vw,20px)] flex-none stroke-current transition-[translate] duration-300 ease-[var(--e-soft)] group-hover:translate-x-[3px] group-hover:-translate-y-[3px]"
+								viewBox="0 0 10 10"
+								xmlns="http://www.w3.org/2000/svg"
+								aria-hidden="true"
+							>
+								<path d="M1 9 L9 1 M3 1 H9 V7" fill="none" stroke-width="1.2"
+								></path>
+							</svg>
+						</a>
+						<p
+							class="mb-0 mt-5 max-w-[48ch] text-[clamp(13.5px,1vw,15.5px)] leading-[1.65] text-[rgba(232,209,203,0.54)]"
+						>
+							El enlace abre tu cliente de correo con el destinatario ya
+							completado. Puedes escribirnos directamente a
+							<a
+								class:list={[focusClass, "text-cream underline decoration-[rgba(232,209,203,0.4)] underline-offset-4"]}
+								href={`mailto:${email}`}>{email}</a
+							>.
+						</p>
+
+						<div class="mt-[clamp(28px,3vw,40px)] border-t border-[rgba(232,209,203,0.14)] pt-[clamp(24px,2.8vw,36px)]">
+							<p
+								class:list={[
+									labelClass,
+									"m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.18em] text-[rgba(232,209,203,0.46)]",
+								]}
+							>
+								WHATSAPP
+							</p>
+							<a
+								class:list={[
+									labelClass,
+									focusClass,
+									"group mt-4 inline-flex items-center gap-3 border-b border-[rgba(232,209,203,0.36)] pb-[9px] text-[clamp(12px,1.2vw,17px)] tracking-[0.12em] text-cream no-underline transition-colors duration-300 hover:border-white hover:text-white",
+								]}
+								href={whatsapp}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={`Escribir por WhatsApp al ${contact.whatsapp.display}`}
+							>
+								<span>{contact.whatsapp.display}</span>
+								<svg
+									class="h-[11px] w-[11px] flex-none stroke-current transition-[translate] duration-300 ease-[var(--e-soft)] group-hover:translate-x-[2px] group-hover:-translate-y-[2px]"
+									viewBox="0 0 10 10"
+									xmlns="http://www.w3.org/2000/svg"
+									aria-hidden="true"
+								>
+									<path d="M1 9 L9 1 M3 1 H9 V7" fill="none" stroke-width="1.2"
+									></path>
+								</svg>
+							</a>
+							<p
+								class="mb-0 mt-4 text-[clamp(13px,0.96vw,15px)] leading-[1.6] text-[rgba(232,209,203,0.5)]"
+							>
+								{contact.location}
+							</p>
+						</div>
+					</div>
+
+					<aside class="flex flex-col gap-[clamp(18px,2.2vw,28px)]">
+						<div class="border border-[rgba(232,209,203,0.16)] p-[clamp(22px,2.6vw,34px)]">
+							<p
+								class:list={[
+									labelClass,
+									"m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.18em] text-[rgba(232,209,203,0.46)]",
+								]}
+							>
+								TIEMPO DE RESPUESTA
+							</p>
+							<p
+								class="mb-0 mt-4 text-[clamp(22px,2.4vw,34px)] leading-[1.1] tracking-[-0.03em] text-cream"
+							>
+								24–48 horas hábiles
+							</p>
+							<p
+								class="mb-0 mt-3 text-[clamp(13px,0.96vw,15px)] leading-[1.6] text-[rgba(232,209,203,0.54)]"
+							>
+								Revisamos cada mensaje de forma personal. Si escribes en fin de
+								semana o feriado, te responderemos el siguiente día hábil.
+							</p>
+						</div>
+
+						<div class="border border-[rgba(232,209,203,0.16)] p-[clamp(22px,2.6vw,34px)]">
+							<p
+								class:list={[
+									labelClass,
+									"m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.18em] text-[rgba(232,209,203,0.46)]",
+								]}
+							>
+								PARA RESPONDER MEJOR
+							</p>
+							<ul
+								class="mb-0 mt-4 list-none border-t border-[rgba(232,209,203,0.14)] p-0 text-[clamp(13px,0.96vw,15px)] leading-[1.55] text-[rgba(232,209,203,0.62)]"
+							>
+								<li
+									class="relative border-b border-[rgba(232,209,203,0.14)] py-3 pl-6 before:absolute before:left-0 before:top-[0.95em] before:h-px before:w-3 before:bg-[rgba(232,209,203,0.46)]"
+								>
+									A qué se dedica tu negocio y dónde atiende.
+								</li>
+								<li
+									class="relative border-b border-[rgba(232,209,203,0.14)] py-3 pl-6 before:absolute before:left-0 before:top-[0.95em] before:h-px before:w-3 before:bg-[rgba(232,209,203,0.46)]"
+								>
+									Qué proceso o tarea te gustaría ordenar primero.
+								</li>
+								<li
+									class="relative py-3 pl-6 before:absolute before:left-0 before:top-[0.95em] before:h-px before:w-3 before:bg-[rgba(232,209,203,0.46)]"
+								>
+									Si ya usas alguna herramienta o sistema actual.
+								</li>
+							</ul>
+						</div>
+					</aside>
+				</section>
+			</main>
+
+			<Footer />
+		</div>
+	</div>
+</HeroLayout>

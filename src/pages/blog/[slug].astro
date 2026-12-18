@@ -1,0 +1,242 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import HeroLayout from "../../layouts/HeroLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Footer from "../../components/Footer.astro";
+import PostCard from "../../components/blog/PostCard.astro";
+import { formatDate } from "../../utils/date";
+
+export async function getStaticPaths() {
+	const posts = await getCollection("blog");
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+interface Props {
+	post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const allPosts = (await getCollection("blog")).sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const relatedPosts = allPosts.filter((item) => item.id !== post.id).slice(0, 2);
+
+const labelClass = "font-label-stratum font-bold uppercase no-underline";
+const focusClass =
+	"focus-visible:[outline:1px_solid_rgba(232,209,203,0.6)] focus-visible:[outline-offset:5px]";
+const containerClass =
+	"mx-auto w-[min(1240px,calc(100%-clamp(40px,8vw,128px)))] max-[680px]:w-[calc(100%-40px)]";
+const proseClass = [
+	"max-w-[68ch] text-[clamp(15px,1.08vw,17.5px)] leading-[1.8] text-[rgba(232,209,203,0.72)]",
+	"[&>*:first-child]:mt-0",
+	"[&_p]:mb-5 [&_p]:mt-0",
+	"[&_h2]:mb-4 [&_h2]:mt-[clamp(34px,4vw,52px)] [&_h2]:font-normal [&_h2]:uppercase [&_h2]:text-[clamp(23px,2.2vw,34px)] [&_h2]:leading-[1.06] [&_h2]:tracking-[-0.03em] [&_h2]:text-cream",
+	"[&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-[clamp(18px,1.5vw,22px)] [&_h3]:font-normal [&_h3]:text-cream",
+	"[&_ul]:mb-6 [&_ul]:mt-0 [&_ul]:list-none [&_ul]:border-t [&_ul]:border-[rgba(232,209,203,0.14)] [&_ul]:p-0",
+	"[&_ol]:mb-6 [&_ol]:mt-0 [&_ol]:list-decimal [&_ol]:border-t [&_ol]:border-[rgba(232,209,203,0.14)] [&_ol]:py-0 [&_ol]:pl-5",
+	"[&_li]:relative [&_li]:border-b [&_li]:border-[rgba(232,209,203,0.14)] [&_li]:py-3 [&_li]:pl-6",
+	"[&_ul_li]:before:absolute [&_ul_li]:before:left-0 [&_ul_li]:before:top-[0.88em] [&_ul_li]:before:h-px [&_ul_li]:before:w-3 [&_ul_li]:before:bg-[rgba(232,209,203,0.46)]",
+	"[&_ol_li]:pl-2 [&_li]:marker:text-[rgba(232,209,203,0.5)]",
+	"[&_strong]:font-bold [&_strong]:text-cream",
+	"[&_a]:text-cream [&_a]:underline [&_a]:decoration-[rgba(232,209,203,0.4)] [&_a]:underline-offset-4 [&_a]:transition-colors [&_a]:hover:text-white [&_a]:hover:decoration-white",
+	"[&_blockquote]:my-8 [&_blockquote]:border-l [&_blockquote]:border-[rgba(232,209,203,0.36)] [&_blockquote]:pl-6 [&_blockquote]:text-cream",
+	"[&_code]:font-mono [&_code]:text-[0.88em] [&_code]:text-cream",
+].join(" ");
+---
+
+<HeroLayout
+	title={`${post.data.title} — Blog Vesla`}
+	description={post.data.description}
+	canonical={`/blog/${post.id}`}
+	type="article"
+>
+	<div
+		class="relative min-h-screen overflow-hidden bg-[#04070d] bg-[radial-gradient(circle_at_82%_2%,rgba(232,209,203,0.055),transparent_30%)] text-cream"
+	>
+		<div
+			class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(232,209,203,0.024)_1px,transparent_1px),linear-gradient(90deg,rgba(232,209,203,0.024)_1px,transparent_1px)] bg-[length:88px_88px] [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_62%,transparent)]"
+			aria-hidden="true"
+		></div>
+
+		<div class="relative">
+			<PageHeader backHref="/blog" backLabel="VOLVER AL BLOG" />
+
+			<main>
+				<article>
+					<header
+						class:list={[containerClass, "pb-[clamp(38px,5vw,64px)] pt-[clamp(52px,7vw,104px)]"]}
+					>
+						<div
+							class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[rgba(232,209,203,0.14)] pb-6"
+						>
+							<a
+								class:list={[
+									labelClass,
+									focusClass,
+									"text-[clamp(8.5px,0.66vw,10px)] tracking-[0.16em] text-[rgba(232,209,203,0.5)] transition-colors hover:text-white",
+								]}
+								href="/blog"
+							>
+								BLOG
+							</a>
+							<span class="text-[rgba(232,209,203,0.26)]" aria-hidden="true">/</span>
+							<span
+								class:list={[
+									labelClass,
+									"text-[clamp(8.5px,0.66vw,10px)] tracking-[0.16em] text-[rgba(232,209,203,0.54)]",
+								]}
+							>
+								{post.data.category}
+							</span>
+							<span class="flex-1" aria-hidden="true"></span>
+							<span
+								class:list={[
+									labelClass,
+									"text-[clamp(8px,0.62vw,9.5px)] tracking-[0.14em] text-[rgba(232,209,203,0.36)]",
+								]}
+							>
+								<time datetime={post.data.date.toISOString()}
+									>{formatDate(post.data.date)}</time
+								>
+								· {post.data.readingTime} MIN DE LECTURA
+							</span>
+						</div>
+
+						<h1
+							class="mb-0 mt-[clamp(28px,4vw,48px)] max-w-[22ch] text-[clamp(34px,4.9vw,72px)] font-normal uppercase leading-[0.96] tracking-[-0.04em]"
+						>
+							{post.data.title}
+						</h1>
+						<p
+							class="mb-0 mt-[clamp(20px,2.4vw,32px)] max-w-[62ch] text-[clamp(15px,1.18vw,19px)] leading-[1.65] text-[rgba(232,209,203,0.58)]"
+						>
+							{post.data.description}
+						</p>
+					</header>
+
+					<div
+						class:list={[
+							containerClass,
+							"grid grid-cols-[minmax(0,1fr)_minmax(250px,0.34fr)] items-start gap-[clamp(36px,5vw,88px)] border-t border-[rgba(232,209,203,0.14)] pb-[clamp(64px,8vw,112px)] pt-[clamp(42px,5.5vw,76px)] max-[900px]:grid-cols-1",
+						]}
+					>
+						<div class:list={[proseClass]}>
+							<Content />
+						</div>
+
+						<aside
+							class="sticky top-8 border border-[rgba(232,209,203,0.16)] bg-[rgba(232,209,203,0.025)] p-[clamp(22px,2.4vw,32px)] max-[900px]:static"
+						>
+							<p
+								class:list={[
+									labelClass,
+									"m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.18em] text-[rgba(232,209,203,0.5)]",
+								]}
+							>
+								¿TU NEGOCIO NECESITA ESTO?
+							</p>
+							<p
+								class="mb-0 mt-4 text-[clamp(14px,1vw,16px)] leading-[1.65] text-[rgba(232,209,203,0.62)]"
+							>
+								Cuéntanos cómo trabajas hoy y te proponemos una primera etapa
+								concreta para ordenar tu operación.
+							</p>
+							<a
+								class:list={[
+									labelClass,
+									focusClass,
+									"group mt-6 inline-flex items-center gap-3 border-b border-[rgba(232,209,203,0.36)] pb-[9px] text-[clamp(8.5px,0.66vw,10px)] tracking-[0.16em] text-cream transition-colors duration-300 hover:border-white hover:text-white",
+								]}
+								href="/contacto"
+							>
+								<span>HABLEMOS</span>
+								<svg
+									class="h-[10px] w-[10px] flex-none stroke-current transition-[translate] duration-300 ease-[var(--e-soft)] group-hover:translate-x-[2px] group-hover:-translate-y-[2px]"
+									viewBox="0 0 10 10"
+									xmlns="http://www.w3.org/2000/svg"
+									aria-hidden="true"
+								>
+									<path d="M1 9 L9 1 M3 1 H9 V7" fill="none" stroke-width="1.2"
+									></path>
+								</svg>
+							</a>
+						</aside>
+					</div>
+				</article>
+
+				<nav
+					class:list={[
+						containerClass,
+						"flex flex-wrap items-center justify-between gap-5 border-y border-[rgba(232,209,203,0.14)] py-[clamp(22px,2.6vw,32px)]",
+					]}
+					aria-label="Navegación del artículo"
+				>
+					<a
+						class:list={[
+							labelClass,
+							focusClass,
+							"group inline-flex items-center gap-3 text-[clamp(9px,0.7vw,10.5px)] tracking-[0.16em] text-cream transition-colors hover:text-white",
+						]}
+						href="/blog"
+					>
+						<span aria-hidden="true">←</span>
+						<span>VOLVER AL BLOG</span>
+					</a>
+					<a
+						class:list={[
+							labelClass,
+							focusClass,
+							"group inline-flex items-center gap-3 text-[clamp(9px,0.7vw,10.5px)] tracking-[0.16em] text-[rgba(232,209,203,0.58)] transition-colors hover:text-white",
+						]}
+						href="/"
+					>
+						<span>IR AL INICIO</span>
+						<span
+							class="inline-block transition-[translate] duration-300 ease-[var(--e-soft)] group-hover:translate-x-[2px] group-hover:-translate-y-[2px]"
+							aria-hidden="true">↗</span
+						>
+					</a>
+				</nav>
+
+				{
+					relatedPosts.length > 0 && (
+						<section
+							class:list={[containerClass, "pb-[clamp(72px,9vw,128px)] pt-[clamp(52px,6vw,84px)]"]}
+							aria-labelledby="related-title"
+						>
+							<div class="flex items-end justify-between gap-6 border-b border-[rgba(232,209,203,0.14)] pb-6">
+								<h2
+									class="m-0 text-[clamp(24px,2.8vw,40px)] font-normal uppercase leading-none tracking-[-0.03em]"
+									id="related-title"
+								>
+									Sigue leyendo
+								</h2>
+								<a
+									class:list={[
+										labelClass,
+										focusClass,
+										"whitespace-nowrap text-[clamp(8.5px,0.66vw,10px)] tracking-[0.16em] text-[rgba(232,209,203,0.5)] transition-colors hover:text-white",
+									]}
+									href="/blog"
+								>
+									VER TODOS ↗
+								</a>
+							</div>
+							<div class="border-t border-transparent">
+								{relatedPosts.map((item, index) => (
+									<PostCard post={item} index={index} />
+								))}
+							</div>
+						</section>
+					)
+				}
+			</main>
+
+			<Footer />
+		</div>
+	</div>
+</HeroLayout>

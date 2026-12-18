@@ -1,0 +1,82 @@
+---
+import { getCollection } from "astro:content";
+import HeroLayout from "../../layouts/HeroLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Footer from "../../components/Footer.astro";
+import PostCard from "../../components/blog/PostCard.astro";
+
+const posts = (await getCollection("blog")).sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const labelClass = "font-label-stratum font-bold uppercase no-underline";
+const eyebrowClass =
+	"eyebrow m-0 text-[clamp(9px,0.72vw,11px)] tracking-[0.2em] text-[rgba(232,209,203,0.58)]";
+---
+
+<HeroLayout
+	title="Blog — Vesla | Tecnología, desarrollo web y automatización para negocios en Perú"
+	description="Guías prácticas sobre desarrollo web, automatización de procesos, SEO técnico y gestión de clientes para pequeñas y medianas empresas en Perú."
+	canonical="/blog"
+>
+	<div
+		class="relative min-h-screen overflow-hidden bg-[#04070d] bg-[radial-gradient(circle_at_78%_4%,rgba(232,209,203,0.06),transparent_32%)] text-cream"
+	>
+		<div
+			class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(232,209,203,0.026)_1px,transparent_1px),linear-gradient(90deg,rgba(232,209,203,0.026)_1px,transparent_1px)] bg-[length:88px_88px] [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_70%,transparent)]"
+			aria-hidden="true"
+		></div>
+
+		<div class="relative">
+			<PageHeader backHref="/" backLabel="VOLVER AL INICIO" />
+
+			<main>
+				<section
+					class="mx-auto w-[min(1240px,calc(100%-clamp(40px,8vw,128px)))] pb-[clamp(38px,5vw,64px)] pt-[clamp(58px,8vw,118px)] max-[680px]:w-[calc(100%-40px)]"
+					aria-labelledby="blog-title"
+				>
+					<div
+						class="grid grid-cols-[minmax(160px,0.48fr)_minmax(0,1.52fr)] items-end gap-[clamp(28px,5vw,88px)] max-[900px]:grid-cols-1 max-[900px]:gap-[18px]"
+					>
+						<div class="flex flex-col gap-6 self-stretch">
+							<p class:list={[labelClass, eyebrowClass]}>BLOG / NOTAS DE OPERACIÓN</p>
+							<p
+								class:list={[
+									labelClass,
+									"m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.16em] text-[rgba(232,209,203,0.34)]",
+								]}
+							>
+								{String(posts.length).padStart(2, "0")} ARTÍCULOS
+							</p>
+						</div>
+						<div>
+							<h1
+								class="m-0 max-w-[15ch] text-[clamp(38px,5.6vw,86px)] font-normal uppercase leading-[0.92] tracking-[-0.045em]"
+								id="blog-title"
+							>
+								Ideas para <span class="text-white">ordenar</span> tu operación.
+							</h1>
+							<p
+								class="mb-0 mt-[clamp(20px,2.4vw,32px)] max-w-[58ch] text-[clamp(14px,1.05vw,17px)] leading-[1.68] text-[rgba(232,209,203,0.6)]"
+							>
+								Guías prácticas sobre desarrollo web, automatización, SEO técnico y
+								gestión para negocios que quieren trabajar con menos fricción.
+							</p>
+						</div>
+					</div>
+				</section>
+
+				<section
+					class="mx-auto w-[min(1240px,calc(100%-clamp(40px,8vw,128px)))] pb-[clamp(72px,9vw,128px)] max-[680px]:w-[calc(100%-40px)]"
+					aria-label="Listado de artículos"
+				>
+					<div class="border-t border-[rgba(232,209,203,0.14)]">
+						{posts.map((post, index) => <PostCard post={post} index={index} />)}
+					</div>
+				</section>
+			</main>
+
+			<Footer />
+		</div>
+	</div>
+</HeroLayout>

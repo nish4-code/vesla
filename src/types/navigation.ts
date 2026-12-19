@@ -2,4 +2,5 @@ export interface NavLink {
 	label: string;
 	href: string;
 	external?: boolean;
+	description?: string;
 }

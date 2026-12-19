@@ -2,7 +2,6 @@
 import Wordmark from "./Wordmark.astro";
 import { contact, mailtoLink } from "../data/contact";
 import { footerLinks } from "../data/navigation";
-import { kipu } from "../data/ecosystem";
 
 const labelClass =
 	"font-label-stratum font-bold uppercase no-underline";
@@ -124,11 +123,11 @@ const focusClass =
 							]}
 							href={link.href}
 							target={link.external ? "_blank" : undefined}
-							rel={link.external ? "noopener noreferrer" : undefined}
-							title={link.external ? kipu.tagline : undefined}
+							rel={link.external ? "noopener" : undefined}
+							title={link.description}
 							aria-label={
 								link.external
-									? `${link.label} — ${kipu.tagline} (se abre en una pestaña nueva)`
+									? `${link.label} — ${link.description ?? ""} (se abre en una pestaña nueva)`
 									: undefined
 							}
 						>

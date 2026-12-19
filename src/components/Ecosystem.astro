@@ -1,11 +1,12 @@
 ---
-import { kipu } from "../data/ecosystem";
+import { ecosystemProjects } from "../data/ecosystem";
 
 const labelClass = "font-label-stratum font-bold uppercase no-underline";
 const focusClass =
 	"focus-visible:[outline:1px_solid_rgba(232,209,203,0.6)] focus-visible:[outline-offset:5px]";
 const containerClass =
 	"mx-auto w-[min(1240px,calc(100%-clamp(40px,8vw,128px)))] max-[680px]:w-[calc(100%-40px)]";
+const pad = (value: number) => String(value).padStart(2, "0");
 ---
 
 <section
@@ -46,92 +47,91 @@ const containerClass =
 					class="mb-0 mt-[clamp(18px,2vw,28px)] max-w-[56ch] text-[clamp(13.5px,1vw,16px)] leading-[1.68] text-[rgba(232,209,203,0.6)]"
 				>
 					Además de sistemas para negocios, construimos productos propios que
-					resuelven problemas concretos de la región. Kipu es el primero en
-					marcha.
+					resuelven problemas concretos de la región. Kipu, Yupay y Kamay ya
+					están en marcha.
 				</p>
 			</div>
 		</div>
 
-		<a
-			class:list={[
-				"kipu-card group mt-[clamp(32px,4.4vw,60px)] grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-stretch border border-[rgba(232,209,203,0.16)] bg-[rgba(232,209,203,0.025)] no-underline transition-colors duration-300 ease-[ease] hover:border-[rgba(232,209,203,0.34)] hover:bg-[rgba(232,209,203,0.04)] max-[900px]:grid-cols-1",
-				focusClass,
-			]}
-			href={kipu.href}
-			target="_blank"
-			rel="noopener noreferrer"
-			aria-label={`${kipu.name} — ${kipu.tagline} (se abre en una pestaña nueva)`}
+		<div
+			class="mt-[clamp(32px,4.4vw,60px)] grid grid-cols-3 items-stretch gap-[clamp(14px,1.6vw,22px)] max-[980px]:grid-cols-1"
 		>
-			<div
-				class="flex flex-col justify-between gap-[clamp(32px,4vw,56px)] p-[clamp(24px,3.4vw,48px)]"
-			>
-				<div>
-					<p
+			{
+				ecosystemProjects.map((project, index) => (
+					<a
 						class:list={[
-							labelClass,
-							"m-0 text-[clamp(8.5px,0.66vw,10px)] tracking-[0.18em] text-[rgba(232,209,203,0.44)]",
+							"project-card group flex h-full min-w-0 flex-col border border-[rgba(232,209,203,0.16)] bg-[rgba(232,209,203,0.025)] no-underline transition-colors duration-300 ease-[ease] hover:border-[rgba(232,209,203,0.34)] hover:bg-[rgba(232,209,203,0.04)]",
+							focusClass,
 						]}
+						href={project.href}
+						target="_blank"
+						rel="noopener"
+						aria-label={`${project.name} — ${project.tagline} (se abre en una pestaña nueva)`}
 					>
-						01 / PORTAL DE OPORTUNIDADES
-					</p>
-					<h3
-						class="mb-0 mt-[clamp(18px,2vw,28px)] flex items-center gap-5 text-[clamp(48px,6.4vw,98px)] font-normal uppercase leading-[0.86] tracking-[-0.045em] text-cream"
-					>
-						<span>{kipu.name}</span>
-						<svg
-							class="h-[clamp(18px,1.8vw,28px)] w-[clamp(18px,1.8vw,28px)] flex-none stroke-current transition-[translate] duration-300 ease-[var(--e-soft)] group-hover:translate-x-[3px] group-hover:-translate-y-[3px]"
-							viewBox="0 0 10 10"
-							xmlns="http://www.w3.org/2000/svg"
-							aria-hidden="true"
-						>
-							<path d="M1 9 L9 1 M3 1 H9 V7" fill="none" stroke-width="1.1"
-							></path>
-						</svg>
-					</h3>
-					<p
-						class="mb-0 mt-[clamp(18px,2.2vw,30px)] max-w-[44ch] text-[clamp(15px,1.25vw,20px)] leading-[1.5] text-[rgba(232,209,203,0.72)]"
-					>
-						{kipu.tagline}.
-					</p>
-				</div>
-				<ul
-					class="m-0 flex list-none flex-wrap gap-x-[clamp(12px,1.6vw,22px)] gap-y-2 p-0"
-					aria-label="Temas de Kipu"
-				>
-					{
-						kipu.topics.map((topic) => (
-							<li
+						<div class="flex flex-1 flex-col justify-between gap-[clamp(26px,2.6vw,40px)] p-[clamp(22px,2.4vw,34px)]">
+							<div>
+								<p
+									class:list={[
+										labelClass,
+										"m-0 text-[clamp(8px,0.6vw,9.5px)] tracking-[0.18em] text-[rgba(232,209,203,0.44)]",
+									]}
+								>
+									{pad(index + 1)} / {project.kicker}
+								</p>
+								<h3 class="mb-0 mt-[clamp(16px,1.6vw,24px)] flex items-center gap-4 text-[clamp(36px,3.9vw,60px)] font-normal uppercase leading-[0.88] tracking-[-0.045em] text-cream">
+									<span>{project.name}</span>
+									<svg
+										class="h-[clamp(16px,1.4vw,22px)] w-[clamp(16px,1.4vw,22px)] flex-none stroke-current transition-[translate] duration-300 ease-[var(--e-soft)] group-hover:translate-x-[3px] group-hover:-translate-y-[3px]"
+										viewBox="0 0 10 10"
+										xmlns="http://www.w3.org/2000/svg"
+										aria-hidden="true"
+									>
+										<path
+											d="M1 9 L9 1 M3 1 H9 V7"
+											fill="none"
+											stroke-width="1.1"
+										></path>
+									</svg>
+								</h3>
+								<p class="mb-0 mt-[clamp(14px,1.5vw,22px)] text-[clamp(14px,1.05vw,17px)] leading-[1.5] text-[rgba(232,209,203,0.72)]">
+									{project.tagline}.
+								</p>
+							</div>
+							<ul
+								class="m-0 flex list-none flex-wrap gap-x-[clamp(8px,0.9vw,14px)] gap-y-2 p-0"
+								aria-label={`Temas de ${project.name}`}
+							>
+								{project.topics.map((topic) => (
+									<li
+										class:list={[
+											labelClass,
+											"border border-[rgba(232,209,203,0.18)] px-3 py-2 text-[clamp(8px,0.62vw,9.5px)] tracking-[0.16em] text-[rgba(232,209,203,0.52)]",
+										]}
+									>
+										{topic}
+									</li>
+								))}
+							</ul>
+						</div>
+						<div class="flex flex-col gap-6 border-t border-[rgba(232,209,203,0.14)] p-[clamp(22px,2.4vw,34px)]">
+							<p class="m-0 text-[clamp(12.5px,0.94vw,14.5px)] leading-[1.68] text-[rgba(232,209,203,0.54)]">
+								{project.description}
+							</p>
+							<span
 								class:list={[
 									labelClass,
-									"border border-[rgba(232,209,203,0.18)] px-3 py-2 text-[clamp(8px,0.62vw,9.5px)] tracking-[0.16em] text-[rgba(232,209,203,0.52)]",
+									"inline-flex items-center justify-between gap-3 border-b border-[rgba(232,209,203,0.36)] pb-[9px] text-[clamp(8.5px,0.66vw,10px)] tracking-[0.16em] text-cream transition-colors duration-300 ease-[ease] group-hover:border-white group-hover:text-white",
 								]}
 							>
-								{topic}
-							</li>
-						))
-					}
-				</ul>
-			</div>
-			<div
-				class="flex flex-col justify-between gap-8 border-l border-[rgba(232,209,203,0.14)] p-[clamp(24px,3.4vw,48px)] max-[900px]:border-l-0 max-[900px]:border-t"
-			>
-				<p
-					class="m-0 max-w-[36ch] text-[clamp(13.5px,1vw,16px)] leading-[1.68] text-[rgba(232,209,203,0.54)]"
-				>
-					{kipu.description}
-				</p>
-				<span
-					class:list={[
-						labelClass,
-						"inline-flex items-center justify-between gap-4 border-b border-[rgba(232,209,203,0.36)] pb-[9px] text-[clamp(8.5px,0.66vw,10px)] tracking-[0.16em] text-cream transition-colors duration-300 ease-[ease] group-hover:border-white group-hover:text-white",
-					]}
-				>
-					<span>VISITAR KIPU</span>
-					<span class="tracking-[0.08em] text-[rgba(232,209,203,0.54)]"
-						>kipu.vesla.lat</span
-					>
-				</span>
-			</div>
-		</a>
+								<span>{project.cta}</span>
+								<span class="text-right tracking-[0.08em] text-[rgba(232,209,203,0.54)]">
+									{project.domain}
+								</span>
+							</span>
+						</div>
+					</a>
+				))
+			}
+		</div>
 	</div>
 </section>

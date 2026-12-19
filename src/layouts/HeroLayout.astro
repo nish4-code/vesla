@@ -6,6 +6,7 @@ interface Props {
 	description?: string;
 	canonical?: string;
 	type?: "website" | "article";
+	jsonLd?: string;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
 	description = "Desarrollamos sistemas a medida y software de gestión para restaurantes, reservas, gimnasios, veterinarias y comercios. Abancay, Apurímac, Perú.",
 	canonical,
 	type = "website",
+	jsonLd,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://vesla.lat");
@@ -37,6 +39,7 @@ const canonicalURL = new URL(canonical ?? pathname, site).href;
 		<meta name="twitter:card" content="summary" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
 	</head>
 	<body
 		class="min-h-full overflow-x-hidden bg-[#04070d] font-body-stratum antialiased [text-rendering:geometricPrecision]"

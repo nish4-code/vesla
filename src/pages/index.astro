@@ -8,9 +8,10 @@ import Process from "../components/Process.astro";
 import Ecosystem from "../components/Ecosystem.astro";
 import Faq from "../components/Faq.astro";
 import Footer from "../components/Footer.astro";
+import { veslaStructuredDataJson } from "../data/seo";
 ---
 
-<HeroLayout>
+<HeroLayout jsonLd={veslaStructuredDataJson}>
 	<Hero />
 	<Products />
 	<ProductStory />
